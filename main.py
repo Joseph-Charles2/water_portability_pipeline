@@ -10,7 +10,7 @@ app = FastAPI(
         title="Water Potability Prediction API",
         description="API for predicting water potability using a trained Random Forest model"
 )
-path = r"E:\udemy_MLOPS\dataThinkers_youtube\water_portability_pipeline_dvc\data\models\random_forest_model.pkl"
+path = r"random_forest_model.pkl"
 model = pickle.load(open(path, "rb"))
 
 @app.get("/")
@@ -28,3 +28,4 @@ def predict_potability(water: WaterPotabilityInput):
     else:
         return {"potability": "Not Potable"}
     
+
